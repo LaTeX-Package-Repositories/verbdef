@@ -9,8 +9,8 @@
   }
 \verbdef\verbdefcmd|\verbdef|
 \begin{document}
-\title{The \textsf{verbdef} package\thanks{This documents version 0.2b, of
-    2026-11-09.}}
+\title{The \textsf{verbdef} package\thanks{This documents version 0.2c, of
+    2026-12-02.}}
 \author{%
   Author: Robin Fairbairns\\
   Maintainer: \LaTeX{} Project Team\\
@@ -34,24 +34,27 @@ text.
 
 The \verbdefcmd{} command can take an its verbatim string between
 matching characters, as \cs{verb} does:
-\begin{quote}
-\verbdefcmd\cs{demo}\texttt{|demonstration text|}
-\end{quote}
+\begin{verbatim}
+    \verbdef\demo|demonstration text|
+\end{verbatim}
 or you may give it a more normal-looking argument:
-\begin{quote}
-  \verbdefcmd\cs{demo}\texttt{\char`\{demonstration text\char`\}}
-\end{quote}
+\begin{verbatim}
+    \verbdef\demo{demonstration text}
+\end{verbatim}
 
 The command also respects ``\texttt{*}'', as it's used in \cs{verb}
-and the \texttt{verbatim} environment:
-\begin{quote}
-  \verbdefcmd\texttt{*}\cs{stardemo}\texttt{\char`\{with visible spaces\char`\}}
-\end{quote}
+and the \env{verbatim} environment:
+\begin{verbatim}
+    \verbdef*\stardemo{with visible spaces}
+\end{verbatim}
 %
 % another self-reference...
 \verbdef*\stardemo{with visible spaces}%
 which will define a verbatim text \stardemo{} (just like that).
 
+As of version 0.2c, \verbdefcmd-defined commands may also be used in math mode.
+Furthermore, when tagging is enabled with \verb|\DocumentMetadata{tagging=on,...}|,
+\verbdefcmd-defined commands are tagged as inline \verb|<Code>|.
 \section{Caveat}
 
 If the command you're defining with \verbdefcmd{} is to be used in a

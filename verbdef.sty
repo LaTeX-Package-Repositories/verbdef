@@ -1,7 +1,7 @@
-% verbdef.sty v0.2b
+% verbdef.sty v0.2c
 % Author: Robin Fairbairns
 % Maintainer: LaTeX Project (https://github.com/LaTeX-Package-Repositories/verbdef)
-\ProvidesPackage{verbdef}[2026/11/09 v0.2b define verbatim csnames]
+\ProvidesPackage{verbdef}[2026/12/02 v0.2c define verbatim csnames]
 
 % This package provides a single command \verbdef
 %
@@ -40,7 +40,7 @@
 % set up robustness of the command to be defined, set conditions for
 % reading verbatim text
 \def\@sverbdef#1{\edef\verbdef@tempa{\expandafter\@gobble\string#1}%
-  \edef#1{\noexpand\protect
+  \edef#1{\noexpand\leavevmode\noexpand\protect
     \expandafter\noexpand\csname\verbdef@tempa\space\endcsname}%
   \begingroup
     \verb@eol@error
@@ -69,7 +69,11 @@
   \lowercase{%
     \def\@tempa##1~{%
       \expandafter\xdef\csname\verbdef@tempa\space\endcsname{%
-        {\the\toks@##1}}}}%
+        \UseTaggingSocket{inline/begin}{tag=\UseStructureName{text/verb}}%
+        \noexpand\ifmmode\hbox\noexpand\fi
+        {\the\toks@##1}%
+        \UseTaggingSocket{inline/end}%
+        }}}%
   \afterassignment\endgroup
   \@tempa}
 
