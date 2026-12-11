@@ -1,10 +1,10 @@
 # verbdef
 
-Define commands which expand to verbatim text
+Define commands which expand to verbatim text.
 
 Author: Robin Fairbairns (deceased)
 
-Maintained by the LaTeX Project
+Maintained by the LaTeX Project.
 
 Please report issues to https://github.com/LaTeX-Package-Repositories/verbdef.
 
